@@ -1,26 +1,60 @@
-# Guestlogix Take Home Test - Backend
+# Guestlogix Flight Route Search
 
-At Guestlogix we feel that putting developers on the spot with advanced algorithmic puzzles doesn't exactly highlight one's true skillset. The intention of this assessment is to see how you approach and tackle a problem in the real world, not quivering in front of a whiteboard.
+This project is a backend API that allows users to find the shortest flight route between two airports based on a dataset of airlines, airports, and routes.
 
-### What is the test?
+## Features
 
-You will be building an endpoint that allows users to search a data set. Included in this repository is a set of Airport, Airline, and Route data. Your task is to create models to represent, relate and ultimately expose the data to a GET endpoint. Users of the API will be able to search for routes given an origin and destination.
+- **Shortest Path Search:** Calculates the shortest route between two IATA airport codes.
+- **Multi-segment Routes:** Supports direct, 1-stop, and 2-stop flight paths.
+- **Distance Calculation:** Uses geographical coordinates to determine the shortest total travel distance.
+- **RESTful API:** Provides a simple GET endpoint for route queries.
 
-### User Stories (Requirements)
+## Getting Started
 
-- As a user I can make a GET request to an endpoint with an `origin` and `destination` query parameter, and receive back the shortest route between the two, as an array of connecting flights.
-- As a user I am provided meaningful feedback should no route exist between the airports.
+### Prerequisites
 
-### Getting Started
+- [Node.js](https://nodejs.org/) (Recommended version: 8.6.0 as per `package.json`)
+- [MongoDB](https://www.mongodb.com/) (Local or remote instance)
 
-For this test you can use any technology you want... seriously. Node.js? Do it. .NET? Send it. PHP? That still exists? Basically, the point is, use whatever you want, really, no need to try and impress us with a new tech if you aren't familiar with it, use what you like, anyone can learn a new framework. The only downside is because we want to leave this up to you, we can't really boilerplate the build steps and such for you, so that adds a little bit of time for you... sorry.
+### Installation
 
-### Submitting
+1.  Clone the repository.
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Configure your MongoDB connection in `config/database.js`.
 
-1. Fork this repository and provide your solution.
-2. Run through it one last time to make sure it works!
-3. Edit SUBMISSION.md to include instructions on how to run the application
+### Running the Application
 
-### Questions
+Start the server:
+```bash
+npm start
+```
+The server will start on port `3001` (or the port specified by the `PORT` environment variable).
 
-If you have any questions during the challenge feel free to email Brennen Denomme at bdenomme@guestlogix.com. Whether it be a question about the requirements, submitting, anything, just send the email!
+## Usage
+
+Make a GET request to the following endpoint:
+```
+GET /:origin-:dest
+```
+Example:
+```
+http://localhost:3001/BOM-YYZ
+```
+
+## Documentation
+
+For more detailed information, please refer to the following documents in the `docs/` directory:
+
+- [API Specification](docs/API.md) - Detailed endpoint and response information.
+- [System Architecture](docs/ARCHITECTURE.md) - Overview of technology stack and pathfinding logic.
+- [Original Submission](SUBMISSION.md) - Details on the initial project deployment and technologies used.
+
+## Data Source
+
+The application utilizes CSV datasets located in the `data/` directory:
+- `airports.csv`: Contains airport names, locations, and IATA codes.
+- `airlines.csv`: Contains airline names and codes.
+- `routes.csv`: Contains available flight routes between airports.
